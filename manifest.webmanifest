@@ -1,0 +1,10 @@
+{
+  "name": "Krillion dive log",
+  "short_name": "Dive log",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04182b",
+  "theme_color": "#0d7187",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
