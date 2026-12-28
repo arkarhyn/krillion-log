@@ -9,7 +9,10 @@ const band=t=>t>=450?'One in a krillion':t>350?'Deep cut':t>250?'Rare':t>150?'Sc
 const KEY='krillion.dives',TOK='krillion.token';
 const read=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}};
 let all={},dives=[],sel=null,back=null,editing=null,token=read(TOK,''),running=false,again=false;
-try{all=merge({},JSON.parse(read(KEY,'{}')))}catch{}
+const reread=()=>{try{all=merge({},JSON.parse(read(KEY,'{}')))}catch{}};reread();
+// Your own PC as a second home for the dives (sync.js). The newest edit of a dive wins, deletions included, as in store.js.
+const progress=ProgressSync.start({app:'krillion',version:1,keys:{[KEY]:ProgressSync.shapes.map({strict:true,known:['dive','total','better','rounds','game','updated','deleted'],gone:d=>!!d.deleted,ok:(d,id)=>!!merge({},{[id]:d})[id],
+  time:d=>{const u=d.updated||'';return(Date.parse(u.slice(0,24))||0)+Math.max(0,u.length-24)/1000}})},changed(){reread();adopt({});draw()},painted(){setTimeout(()=>{if(!token)push()})}});
 const say=t=>$('msg').textContent=t,byId=d=>dives.find(x=>x.dive===d);
 function draw(){
   const d=byId(sel)||dives[0];$('edit').hidden=!d;$('floor').hidden=!d;
@@ -36,7 +39,7 @@ function adopt(next){all=merge(all,next);dives=Object.values(all).filter(d=>!d.d
 const state=t=>$('state').textContent=t;
 async function push(){
   $('off').hidden=!token;
-  if(!token)return state('Saved on this device only. Connect GitHub to sync.');
+  if(!token)return state(progress.connected?'GitHub copy is off.':'Saved on this device only. Connect GitHub to sync.');
   if(running){again=true;return}running=true;state('Syncing with GitHub');
   try{do{again=false;adopt(await sync(token,all))}while(again);draw();state('Synced with GitHub.')}
   catch(e){state(`Not synced: ${e.message} Your dives are safe on this device.`)}finally{running=false}
@@ -65,7 +68,7 @@ $('connect').onclick=async()=>{const t=$('token').value.trim();if(!t)return stat
   try{await checkToken(t)}catch(e){return state(e.message)}
   token=t;$('token').value='';try{localStorage.setItem(TOK,t)}catch{}$('sync').open=false;push()};
 $('off').onclick=()=>{token='';try{localStorage.removeItem(TOK)}catch{}push()};
-adopt({});draw();
+adopt({});draw();progress.connectControl($('pcsync'));
 try{const r=await fetch('data/dives.json',{cache:'no-store'});if(r.ok){adopt(await r.json());draw()}}catch{}
 push();
 // Back on the page after playing: pick up what another device saved.

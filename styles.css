@@ -37,3 +37,5 @@ form .r{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;margin-top
 @media(max-width:680px){.top,.under{grid-template-columns:minmax(0,1fr)}}
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 details ol{margin:0;padding-left:22px}details li{margin-bottom:6px}a{color:#ffc3b8}
+/* The big score reaches over the line above it: keep the sync label tappable. */
+[data-progress-label]{position:relative;z-index:1}

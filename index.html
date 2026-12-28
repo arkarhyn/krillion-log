@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Krillion dive log</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; connect-src 'self' https://api.github.com https://*.ts.net:*; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#0d7187"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&display=swap">
 <link rel="stylesheet" href="styles.css"></head><body>
 <main><div class="sea"><div class="wrap top">
-<section><h1>Krillion dive log</h1>
+<section><h1>Krillion dive log</h1><span data-progress-label></span>
 <div id="total">…</div><p id="line">Loading your dives</p><p class="soft" id="game"></p>
 <label for="paste">Paste your results page here. It saves by itself.</label>
 <textarea id="paste" placeholder="On Krillion's results page: select all, copy, then paste"></textarea>
@@ -17,7 +17,7 @@
 <details id="sync"><summary id="state" role="status">Loading</summary>
 <ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=krillion-log&amp;description=Krillion+dive+log+sync&amp;contents=write" target="_blank" rel="noopener">Create a GitHub token</a>.</li><li>Under Repository access choose Only select repositories, then krillion-log.</li><li>Check that Contents is set to Read and write. Add nothing else.</li><li>Generate it, then paste it here. It is kept in this browser only.</li></ol>
 <label for="token">GitHub token</label><input id="token" type="password" autocomplete="off">
-<div class="row"><button type="button" id="connect" class="main">Connect</button><button type="button" id="off" hidden>Disconnect</button></div></details>
+<div class="row"><button type="button" id="connect" class="main">Connect</button><button type="button" id="off" hidden>Disconnect</button></div></details><div id="pcsync"></div>
 </section>
 <section><ol id="rounds"></ol><div class="floor" id="floor" hidden>
 <svg viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke="#ffc3b8" stroke-width="2" stroke-linecap="round"><path d="M92 27C108 18 112 9 118 4M93 29C108 26 114 22 119 20"/><path d="M80 43l3 14M71 46l1 15M62 47l-2 15M53 46l-5 13M44 43l-7 11"/></g><path d="M98 27C88 12 58 12 38 24 27 31 20 38 8 38l-6 9 12-2 2 10 9-11C38 50 72 53 88 43c8-5 13-10 10-16Z" fill="#ff9a8b"/><path d="M88 43C72 53 38 50 25 44c16-1 42 2 71-10-2 4-4 6-8 9Z" fill="#e26e68"/><path d="M72 17q-7 14 0 30M59 17q-6 14 0 31M47 20q-5 13 0 28M36 26q-4 10 0 20" fill="none" stroke="#c95355" stroke-width="2"/><circle cx="89" cy="26" r="4.5" fill="#1d0d18"/><circle cx="90.5" cy="24.500" r="1.400" fill="#fff"/></svg>
@@ -25,4 +25,4 @@
 </div></div>
 <div class="wrap under"><section><h2>Every dive</h2><div id="dives"></div></section>
 <section><h2>Every word</h2><div class="find"><input id="find" aria-label="Search words and prompts" placeholder="Search words"><select id="sort" aria-label="Sort words"><option value="top">Deepest first</option><option value="low">Lowest first</option><option value="new">Newest first</option></select></div><div id="words"></div></section></div></main>
-<script type="module" src="app.js"></script></body></html>
+<script src="sync.js"></script><script type="module" src="app.js"></script></body></html>
