@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--ink:#f2fbfb;--soft:#b5d8de;--krill:#ff9a8b;--line:#ffffff30;--deep:#04182b}
+:root{color-scheme:dark;--ink:#f2fbfb;--soft:#cfe8ec;--krill:#ff9a8b;--line:#ffffff30;--deep:#04182b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.5 Gabarito,system-ui,sans-serif;overflow-x:clip}
 .sea{background:linear-gradient(#0d7187,#0a4f72 38%,#07304f 75%,var(--deep))}
@@ -13,6 +13,7 @@ textarea,input,select{width:100%;font:16px/1.4 Gabarito,system-ui,sans-serif;col
 textarea{height:76px;resize:vertical;display:block}
 button{font:inherit;color:var(--ink);background:none;border:1px solid #7fb4c1;border-radius:10px;min-height:46px;padding:8px 16px;cursor:pointer}
 button.main{background:var(--krill);border-color:var(--krill);color:#2b0c0c;font-weight:700}
+::placeholder{color:#8fa9b3;opacity:1}
 :focus-visible{outline:3px solid var(--krill);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 #msg{min-height:26px;margin-top:10px;color:#ffd0c7}
@@ -36,6 +37,8 @@ form .r{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;margin-top
 [hidden]{display:none!important}
 @media(max-width:680px){.top,.under{grid-template-columns:minmax(0,1fr)}}
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-details ol{margin:0;padding-left:22px}details li{margin-bottom:6px}a{color:#ffc3b8}
+details ol{margin:11px 0 0;padding-left:22px}details li{margin-bottom:6px}a{color:#ffc3b8}details li a{display:inline-block;padding:11px 0;margin:-11px 0;position:relative}
 /* The big score reaches over the line above it: keep the sync label tappable. */
 [data-progress-label]{position:relative;z-index:1}
+[data-progress-label] .ps-label{position:relative}.ps-paste input::placeholder{color:#8fa9b3}
+@media(pointer:fine){[data-progress-label] .ps-label::after{content:"";position:absolute;inset:-9px 0}}

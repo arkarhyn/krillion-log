@@ -69,7 +69,7 @@ $('connect').onclick=async()=>{const t=$('token').value.trim();if(!t)return stat
   token=t;$('token').value='';try{localStorage.setItem(TOK,t)}catch{}$('sync').open=false;push()};
 $('off').onclick=()=>{token='';try{localStorage.removeItem(TOK)}catch{}push()};
 adopt({});draw();progress.connectControl($('pcsync'));
-try{const r=await fetch('data/dives.json',{cache:'no-store'});if(r.ok){adopt(await r.json());draw()}}catch{}
+try{const r=await fetch('data/dives.json',{cache:'no-store'});if(!r.ok)throw 0;adopt(await r.json());draw()}catch{say('The logged dives could not be loaded. Reload to try again.')}
 push();
 // Back on the page after playing: pick up what another device saved.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&token)push()});
